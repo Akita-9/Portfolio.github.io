@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio de Aki TANAKA — Étudiante BTS SIO SISR en alternance" />
+  <title>Portfolio · BTS SIO SISR</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2225%22 fill=%22%23f5d6e0%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-family=%22'Playfair Display', serif%22 font-weight=%22bold%22 font-size=%2250%22 fill=%22%237b68ee%22>AT</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Icônes Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Feuille de style — chargée UNE SEULE FOIS (doublon supprimé) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!--
+    SDK EmailJS — defer : téléchargé en parallèle, exécuté après le DOM.
+    Doit être dans le <head> pour être disponible quand script.js s'initialise.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+
+</head>
+
+<body>
+
+  <!--
+    LOADER — placé ici, EN PREMIER dans le <body>.
+    Le JS cherche #loader avec querySelector('#loader') :
+    il doit donc exister dans le DOM AVANT que script.js s'exécute.
+    Correctif : le loader est écrit EN DUR ici (la version précédente
+    utilisait une regex non-greedy qui laissait le div non fermé,
+    faisant englober tout le contenu de la page dans le loader).
+  -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-logo">AT</div>
+    </div>
+  </div>
+
+
+
+  <!-- ============================================================
+       EN-TÊTE / NAVIGATION
+       Position fixe pour rester visible lors du défilement.
+       Le menu est centré, le bouton contact est placé à droite
+       grâce à un layout CSS Grid à trois colonnes.
+  ============================================================ -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+
+      <!-- Logo / Nom (colonne gauche) -->
+      <a href="#accueil" class="header-logo" aria-label="Retour à l'accueil">
+        <span class="logo-initials">AT</span><!-- Remplace par tes initiales -->
+      </a>
+
+      <!-- Navigation principale (colonne centrale) -->
+      <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+        <!-- Le bouton hamburger n'est visible que sur mobile (géré en CSS) -->
+        <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+
+        <!-- Liste de liens : role="list" explicite pour les lecteurs d'écran -->
+        <ul class="nav-list" id="nav-menu" role="list">
+          <li class="nav-item"><a href="#accueil"      class="nav-link">Accueil</a></li>
+          <li class="nav-item"><a href="#a-propos"     class="nav-link">À Propos</a></li>
+          <li class="nav-item"><a href="#projets"      class="nav-link">Mes Projets</a></li>
+          <li class="nav-item"><a href="#synthese"  class="nav-link">Synthèse (E5)</a></li>
+          <li class="nav-item"><a href="#veille"       class="nav-link">Veille Techno</a></li>
+          <li class="nav-item"><a href="#certifications" class="nav-link">Certifications</a></li>
+        </ul>
+      </nav>
+
+      <!-- Bouton contact (colonne droite) -->
+      <a href="#contact" class="btn btn--contact">
+        <i class="ri-mail-send-line" aria-hidden="true"></i>
+        <span>Me contacter</span>
+      </a>
+
+    </div><!-- /.header-inner -->
+  </header>
+
+
+  <!-- ============================================================
+       SECTION HERO — ACCUEIL
+       Point d'entrée visuel : présentation rapide + call-to-action.
+  ============================================================ -->
+  <main id="main-content">
+
+    <section class="section section--hero" id="accueil" aria-labelledby="hero-heading">
+
+      <!-- Formes décoratives en arrière-plan (pures CSS, voir style.css) -->
+      <div class="hero-deco hero-deco--1" aria-hidden="true"></div>
+      <div class="hero-deco hero-deco--2" aria-hidden="true"></div>
+      <div class="hero-deco hero-deco--3" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <!-- Badge de statut -->
+        <span class="badge badge--status">
+          <i class="ri-circle-fill" aria-hidden="true"></i>
+          Disponible en alternance - Septembre 2027
+        </span>
+
+        <h1 class="hero-heading" id="hero-heading">
+          Bienvenue, je suis<br />
+          <em class="hero-name">Aki TANAKA</em>
+        </h1>
+
+        <p class="hero-tagline">
+          Étudiante en <strong>BTS SIO – Option SISR</strong> · Réseaux &amp; Systèmes<br />
+          J'ai un fort intérêt pour l'infrastructure, la cybersécurité et l'administration système.
+        </p>
+
+        <!-- Appels à l'action -->
+        <div class="hero-actions">
+          <a href="#projets" class="btn btn--primary">
+            Voir mes projets
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </a>
+          <a href="#a-propos" class="btn btn--ghost">En savoir plus</a>
+        </div>
+
+      </div>
+
+      <!-- Photo de profil -->
+      <figure class="hero-avatar" aria-label="Photo de profil">
+        <!-- Remplace l'URL par ta photo, ou supprime l'élément <img> pour garder le placeholder -->
+        <!-- <div class="avatar-placeholder" aria-hidden="true"> -->
+         <!-- <i class="ri-user-3-line"></i> -->
+       <!-- </div> -->
+        <img src="photo.jpg" alt="Portrait de Aki" class="avatar-img" />
+      </figure>
+
+    </section><!-- /#accueil -->
+
+
+    <!-- ============================================================
+         SECTION À PROPOS
+    ============================================================ -->
+    <section class="section section--about" id="a-propos" aria-labelledby="about-h1">
+      <div class="section-inner">
+
+        <!-- ════════ BLOC 1 — QUI SUIS-JE ════════ -->
+        <header class="section-header">
+          <span class="section-label">À Propos</span>
+          <h2 class="section-title" id="about-h1">Qui suis-je ?</h2>
+        </header>
+
+        <div class="ap-who">
+          <div class="ap-who__text">
+            <blockquote class="ap-quote">
+              <i class="ri-double-quotes-l ap-quote__icon" aria-hidden="true"></i>
+              Curieuse, rigoureuse et avec un grand intérêt pour les infrastructures IT,
+              j'ai choisi de me reconvertir dans l'informatique pour en faire mon métier.
+            </blockquote>
+            <p>
+              Je m'appelle <strong>Aki TANAKA</strong>, étudiante en seconde année de
+              <strong>BTS SIO option SISR</strong> à l'école CFA INSTA.
+              Anciennement salariée dans le secteur de la restauration/hôtellerie, pendant 8 ans, j'ai décidé de faire une
+              reconversion vers le monde de l'informatique, guidée par mon intérêt
+              pour les réseaux et la cybersécurité. J'ai choisi l'alternance pour
+              acquérir une expérience professionnelle concrète dès le début de ma formation.
+            </p>
+            <p>
+              Depuis septembre 2025, je suis alternante au sein de <strong>RTE — Réseau de Transport d'Électricité</strong>,
+              auprès de mon tuteur et de mes collègues, toujours prêts à m'aider.
+            </p>
+            <div class="ap-who__links">
+              <a href="https://www.linkedin.com/in/aki-tanaka-a764a7242/"
+                 class="ap-social-btn ap-social-btn--linkedin"
+                 aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                <i class="ri-linkedin-box-fill" aria-hidden="true"></i> LinkedIn
+              </a>
+              <a href="https://github.com/Akita-9"
+                 class="ap-social-btn ap-social-btn--github"
+                 aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                <i class="ri-github-fill" aria-hidden="true"></i> GitHub
+              </a>
+              <a href="cv.pdf" class="btn btn--outline" target="_blank">
+                <i class="ri-download-2-line" aria-hidden="true"></i> Voir mon CV
+              </a>
+            </div>
+          </div>
+
+          <aside class="ap-who__cards">
+            <div class="ap-icard ap-icard--purple">
+              <div class="ap-icard__icon"><i class="ri-graduation-cap-line" aria-hidden="true"></i></div>
+              <div class="ap-icard__body">
+                <span class="ap-icard__label">Formation</span>
+                <span class="ap-icard__value">BTS SIO</span>
+                <span class="ap-icard__sub">2ène année · CFA INSTA, Paris</span>
+              </div>
+            </div>
+            <div class="ap-icard ap-icard--blue">
+              <div class="ap-icard__icon"><i class="ri-building-2-line" aria-hidden="true"></i></div>
+              <div class="ap-icard__body">
+                <span class="ap-icard__label">Alternance</span>
+                <span class="ap-icard__value">RTE</span>
+                <span class="ap-icard__sub">Appui ARSI · Puteaux</span>
+              </div>
+            </div>
+            <div class="ap-icard ap-icard--mint">
+              <div class="ap-icard__icon"><i class="ri-shield-keyhole-line" aria-hidden="true"></i></div>
+              <div class="ap-icard__body">
+                <span class="ap-icard__label">Spécialité</span>
+                <span class="ap-icard__value">SISR</span>
+                <span class="ap-icard__sub">Réseaux · Systèmes · Sécu</span>
+              </div>
+            </div>
+            <div class="ap-icard ap-icard--peach">
+              <div class="ap-icard__icon"><i class="ri-heart-line" aria-hidden="true"></i></div>
+              <div class="ap-icard__body">
+                <span class="ap-icard__label">Passions</span>
+                <span class="ap-icard__value">Réseau · Cyber · Sports · Langues</span>
+                <span class="ap-icard__sub">Virtualisation · Infra IT · Danses · Skateboard</span>
+              </div>
+            </div>
+          </aside>
+        </div><!-- /.ap-who -->
+
+        <!-- ════════ BLOC 2 — LE BTS SIO ════════ -->
+        <div class="ap-block" id="ap-bts">
+          <div class="ap-block__header">
+            <div class="ap-block__icon-wrap ap-block__icon-wrap--purple">
+              <i class="ri-graduation-cap-line" aria-hidden="true"></i>
+            </div>
+            <div>
+              <span class="section-label">Le BTS SIO</span>
+              <h3 class="ap-block__title">Services Informatiques aux Organisations</h3>
+            </div>
+          </div>
+          <div class="ap-block__grid">
+            <div class="ap-block__content">
+              <p>
+                Diplôme d'État de niveau Bac+2, le BTS SIO forme les futurs professionnels
+                de l'informatique. Il s'appuie sur un socle commun solide — mathématiques pour l'informatique,
+                droit, économie — et fait de la <strong>cybersécurité</strong>
+                un fil conducteur incontournable.
+              </p>
+              <p>Deux spécialisations sont proposées à partir du second semestre :</p>
+              <div class="ap-options">
+                <div class="ap-option ap-option--active">
+                  <span class="ap-option__badge">Mon choix</span>
+                  <i class="ri-router-line ap-option__icon" aria-hidden="true"></i>
+                  <strong>Option SISR</strong>
+                  <span>Solutions d'Infrastructure, Systèmes et Réseaux</span>
+                  <p>Administration réseau, serveurs, virtualisation et sécurité des infrastructures.</p>
+                </div>
+                <div class="ap-option">
+                  <i class="ri-code-s-slash-line ap-option__icon" aria-hidden="true"></i>
+                  <strong>Option SLAM</strong>
+                  <span>Solutions Logicielles et Applications Métiers</span>
+                  <p>Développement d'applications et gestion de bases de données.</p>
+                </div>
+              </div>
+
+              <!-- ═══ Poursuites d'études & débouchés (sources : Onisep, L'Étudiant) ═══ -->
+              <div class="ap-next">
+                <h4 class="ap-next__title">
+                  <i class="ri-compass-3-line" aria-hidden="true"></i> Poursuites d'études et débouchés
+                </h4>
+
+                <div class="ap-next__grid">
+
+                  <div class="ap-next__panel ap-next__panel--study">
+                    <h5 class="ap-next__subtitle">
+                      <i class="ri-graduation-cap-line" aria-hidden="true"></i> Poursuites d'études
+                    </h5>
+                    <ul class="ap-next__list">
+                      <li>
+                        <i class="ri-award-line" aria-hidden="true"></i>
+                        <div><strong>Licence professionnelle</strong>
+                        <span>Bac+3 en 1 an, par exemple en Administration & Sécurité des Systèmes et des Réseaux.</span></div>
+                      </li>
+                      <li>
+                        <i class="ri-book-open-line" aria-hidden="true"></i>
+                        <div><strong>Licence puis Master</strong>
+                        <span>Voie universitaire (informatique, cybersécurité) pour viser le Bac+5.</span></div>
+                      </li>
+                      <li>
+                        <i class="ri-medal-line" aria-hidden="true"></i>
+                        <div><strong>Bachelor / titre RNCP niveau 6</strong>
+                        <span>Écoles d'informatique, par exemple administrateur systèmes, réseaux et bases de données.</span></div>
+                      </li>
+                      <li>
+                        <i class="ri-tools-line" aria-hidden="true"></i>
+                        <div><strong>École d'ingénieurs</strong>
+                        <span>Via une classe préparatoire ATS, réservée aux titulaires d'un BTS.</span></div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="ap-next__panel ap-next__panel--jobs">
+                    <h5 class="ap-next__subtitle">
+                      <i class="ri-briefcase-line" aria-hidden="true"></i> Débouchés (option SISR)
+                    </h5>
+                    <ul class="ap-next__list">
+                      <li>
+                        <i class="ri-router-line" aria-hidden="true"></i>
+                        <div><strong>Technicien systèmes et réseaux</strong>
+                        <span>Installation, configuration et maintien en condition opérationnelle des serveurs et du réseau.</span></div>
+                      </li>
+                      <li>
+                        <i class="ri-server-line" aria-hidden="true"></i>
+                        <div><strong>Technicien d'infrastructure</strong>
+                        <span>Mise en place et évolution des solutions d'infrastructure de l'entreprise.</span></div>
+                      </li>
+                      <li>
+                        <i class="ri-customer-service-2-line" aria-hidden="true"></i>
+                        <div><strong>Technicien support et déploiement</strong>
+                        <span>Assistance aux utilisateurs, déploiement et maintenance des postes de travail.</span></div>
+                      </li>
+                      <li>
+                        <i class="ri-shield-check-line" aria-hidden="true"></i>
+                        <div><strong>Technicien cybersécurité</strong>
+                        <span>Surveillance de la sécurité du système d'information et traitement des incidents.</span></div>
+                      </li>
+                    </ul>
+                  </div>
+
+                </div><!-- /.ap-next__grid -->
+
+                <div class="ap-next__note">
+                  <i class="ri-lightbulb-line" aria-hidden="true"></i>
+                  <span>Avec de l'expérience ou une poursuite d'études, l'évolution vers le poste
+                  d'<strong>administrateur systèmes et réseaux</strong> est courante. On travaille en entreprise,
+                  en ESN (société de services du numérique), chez un éditeur ou dans une société de conseil.</span>
+                </div>
+              </div><!-- /.ap-next -->
+            </div>
+            <aside class="ap-block__aside">
+              <div class="ap-school-card">
+                <div class="ap-school-card__banner ap-school-card__banner--cfa">
+                  <a href="https://cfa-insta.fr/bts-sio-sisr-slam-ciel/" target="_blank" rel="noopener noreferrer"
+                     aria-label="cfa" class="info-card__logo-link">
+                    <img src="logo-cfa_insta.png" alt="cfa" class="ap-school-card__logo" />
+                  </a>
+                </div>
+                <div class="ap-school-card__info">
+                  <p class="ap-school-card__name">CFA INSTA</p>
+                  <ul class="ap-school-card__details">
+                    <li><i class="ri-map-pin-line" aria-hidden="true"></i> Paris 2e</li>
+                    <li><i class="ri-calendar-line" aria-hidden="true"></i> 2026 – 2027</li>
+                    <li><i class="ri-award-line" aria-hidden="true"></i> BTS SIO - SISR</li>
+                  </ul>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div><!-- /#ap-bts -->
+
+        <!-- ════════ BLOC 3 — L'ALTERNANCE ════════ -->
+        <div class="ap-block" id="ap-alternance">
+          <div class="ap-block__header">
+            <div class="ap-block__icon-wrap ap-block__icon-wrap--blue">
+              <i class="ri-building-2-line" aria-hidden="true"></i>
+            </div>
+            <div>
+              <span class="section-label">L'Alternance</span>
+              <h3 class="ap-block__title">Appui ARSI chez RTE</h3>
+            </div>
+          </div>
+          <div class="ap-block__grid">
+            <div class="ap-block__content">
+              <p>
+                J'effectue mon apprentissage au sein de
+                <strong>RTE (Réseau de Transport d'Électricité)</strong>,
+                opérateur d'importance vitale (OIV) chargé de gérer le réseau public
+                de transport d'électricité haute et très haute tension en France.
+                La robustesse et la sécurité de ses infrastructures y sont absolument critiques.
+              </p>
+              <p>
+                J'occupe le poste d'<strong>Appui ARSI</strong>
+                (Appui à l'Animation Régionale du SI et de sa Sécurité).
+              </p>
+              <div class="ap-missions">
+                <div class="ap-mission">
+                  <div class="ap-mission__icon"><i class="ri-computer-line" aria-hidden="true"></i></div>
+                  <div class="ap-mission__body">
+                    <strong>Gestion du parc informatique</strong>
+                    <span>Suivi, maintien en condition opérationnelle et administration
+                    des équipements et postes de travail.</span>
+                  </div>
+                </div>
+                <div class="ap-mission">
+                  <div class="ap-mission__icon"><i class="ri-shield-check-line" aria-hidden="true"></i></div>
+                  <div class="ap-mission__body">
+                    <strong>Conformité du SI</strong>
+                    <span>Audits internes et vérification de l'alignement du parc
+                    vis-à-vis des politiques de sécurité RTE.</span>
+                  </div>
+                </div>
+                <div class="ap-mission">
+                  <div class="ap-mission__icon"><i class="ri-customer-service-2-line" aria-hidden="true"></i></div>
+                  <div class="ap-mission__body">
+                    <strong>Support &amp; assistance cyber</strong>
+                    <span>Traitement et analyse des demandes d'information des
+                    utilisateurs sur le SI et la cybersécurité.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <aside class="ap-block__aside">
+              <div class="ap-school-card">
+                <div class="ap-school-card__banner ap-school-card__banner--rte">
+                  <a href="https://www.rte-france.com/" target="_blank" rel="noopener noreferrer"
+                     aria-label="RTE" class="info-card__logo-link">
+                    <img src="logo-rte.png" alt="RTE" class="ap-school-card__logo" />
+                  </a>
+                </div>
+                <div class="ap-school-card__info">
+                  <p class="ap-school-card__name">RTE</p>
+                  <ul class="ap-school-card__details">
+                    <li><i class="ri-map-pin-line" aria-hidden="true"></i> Puteaux</li>
+                    <li><i class="ri-briefcase-line" aria-hidden="true"></i> Appui ARSI</li>
+                    <li><i class="ri-shield-star-line" aria-hidden="true"></i> Opérateur d'importance vitale</li>
+                  </ul>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div><!-- /#ap-alternance -->
+
+      </div><!-- /.section-inner -->
+    </section><!-- /#a-propos -->
+
+
+    
+
+
+    <!-- ============================================================
+         SECTION PROJETS — affichée en grille CSS responsive
+         Chaque carte de projet utilise <article> (élément sémantique
+         pour un contenu indépendant).
+    ============================================================ -->
+    <section class="section section--projects" id="projets" aria-labelledby="projects-heading">
+      <div class="section-inner">
+
+        <header class="section-header">
+          <span class="section-label">Projets</span>
+          <h2 class="section-title" id="projects-heading">Mes Projets</h2>
+          <p class="section-subtitle">Travaux réalisés en cours et en entreprise</p>
+        </header>
+
+        <!-- ═══ GROUPE 1 — PROJETS RÉALISÉS EN COURS ═══
+             Pour ajouter un projet de cours : copie une carte du groupe
+             « Projets personnels », colle-la dans la grille ci-dessous, puis
+             remplace la pastille « Personnel » par
+             <span class="project-card__origin project-card__origin--cours">…</span>
+             (et retire/garde la carte en pointillés selon ton choix). -->
+        <div class="projects-group projects-group--cours">
+          <div class="projects-group__header">
+            <span class="projects-group__badge">
+              <i class="ri-graduation-cap-line" aria-hidden="true"></i> Projets réalisés en cours
+            </span>
+            <span class="projects-group__line" aria-hidden="true"></span>
+          </div>
+
+        <div class="projects-grid" role="list" aria-label="Projets réalisés en cours">
+
+          <!-- Projet de cours — PPE BioVision, Mission 2 : AD / DNS / DHCP -->
+          <article class="project-card" role="listitem"
+            tabindex="0" aria-haspopup="dialog"
+            data-color="system" data-pdf="RAPPORT-Projet_4.pdf" data-icon="ri-team-line"
+            data-tag="AD · DNS · DHCP" data-title="Services AD, DNS &amp; DHCP — PPE BioVision"
+            data-desc="Mission 2 du PPE BioVision : mise en place des services d'infrastructure du siège sur un serveur Windows Server 2019. Installation et configuration d'Active Directory (création du domaine et promotion en contrôleur de domaine), du DNS (zones de recherche directe et inverse) et du DHCP (une étendue par VLAN, durée de bail et plage d'adresses réservée aux serveurs). Création des unités d'organisation par service, des utilisateurs et des groupes, puis jonction d'un poste client au domaine et vérification de l'ouverture de session."
+            data-techs="Windows Server 2022,Windows 10,Active Directory,DNS,DHCP">
+            <div class="project-card__header">
+              <div class="project-card__icon project-card__icon--system">
+                <i class="ri-team-line" aria-hidden="true"></i>
+              </div>
+              <span class="project-card__tag">AD · DNS · DHCP</span>
+            </div>
+            <span class="project-card__origin project-card__origin--cours"><i class="ri-graduation-cap-line" aria-hidden="true"></i> Projet de cours</span>
+            <h3 class="project-card__title">Services AD, DNS &amp; DHCP — PPE BioVision</h3>
+            <p class="project-card__desc">
+              Mise en place des services AD, DNS et DHCP d'une infrastructure
+              d'entreprise sous Windows Server 2022 : domaine, UO, utilisateurs,
+              étendues DHCP . . .
+            </p>
+            <footer class="project-card__footer">
+              <ul class="project-card__techs" aria-label="Technologies utilisées">
+                <li class="tech-tag">Windows Server 2022</li>
+                <li class="tech-tag">Windows 10</li>
+                <li class="tech-tag">Active Directory</li>
+                <p>. . .</p>
+              </ul>
+            </footer>
+          </article>
+
+          <article class="project-card project-card--add" role="listitem" aria-label="Projet de cours à venir">
+            <div class="project-card__add-icon">
+              <i class="ri-add-circle-line" aria-hidden="true"></i>
+            </div>
+            <p class="project-card__add-text">Projets de cours à venir…</p>
+          </article>
+
+        </div><!-- /.projects-grid (cours) -->
+        </div><!-- /.projects-group--cours -->
+
+        <!-- ═══ GROUPE 2 — PROJETS PERSONNELS ═══ -->
+        <div class="projects-group projects-group--perso">
+          <div class="projects-group__header">
+            <span class="projects-group__badge">
+              <i class="ri-user-3-line" aria-hidden="true"></i> Projets personnels
+            </span>
+            <span class="projects-group__line" aria-hidden="true"></span>
+          </div>
+
+        <!-- Grille de projets : layout CSS Grid défini dans style.css -->
+        <div class="projects-grid" role="list" aria-label="Projets personnels">
+
+          <!-- Projet 1 -->
+          <article class="project-card" role="listitem"
+            tabindex="0" aria-haspopup="dialog"
+            data-color="windows" data-pdf="RAPPORT-Projet_1.pdf" data-icon="ri-windows-line"
+            data-tag="Windows" data-title="Modernisation et Centralisation d'une Infrastructure Réseau"
+            data-desc="Mise en place d'un domaine Active Directory sous Windows Server 2022. Création d'UO, de comptes utilisateurs et de stratégies de groupe (GPO). Déploiement d’un serveur DHCP et un plan d’adressage." data-techs="Windows Server 2022,Windows 10,Active Directory,GPO,DHCP,DNS">
+            <div class="project-card__header">
+              <div class="project-card__icon project-card__icon--windows">
+                <i class="ri-windows-line" aria-hidden="true"></i>
+              </div>
+              <span class="project-card__tag">Windows</span>
+            </div>
+            <span class="project-card__origin project-card__origin--perso"><i class="ri-user-3-line" aria-hidden="true"></i> Personnel</span>
+            <h3 class="project-card__title">Modernisation et Centralisation d'une Infrastructure Réseau</h3>
+            <p class="project-card__desc">
+              Mise en place d'un domaine Active Directory sous Windows
+              Server 2022. Création d'UO, de comptes utilisateurs
+              et de stratégies de groupe (GPO) . . . 
+            </p>
+            <footer class="project-card__footer">
+              <ul class="project-card__techs" aria-label="Technologies utilisées">
+                <li class="tech-tag">Windows Server 2022</li>
+                <li class="tech-tag">Windows 10</li>
+                <li class="tech-tag">Active Directory</li>
+                <p>. . .</p>
+              </ul>
+            </footer>
+          </article>
+
+          <!-- Projet 2 -->
+          <article class="project-card" role="listitem"
+            tabindex="0" aria-haspopup="dialog"
+            data-color="system" data-pdf="RAPPORT-Projet_2.pdf" data-icon="ri-shield-check-line"
+            data-tag="Système" data-title="Mise en place d’une Infrastructure sécurisée avec pfSense et Snort (IDS/IPS)"
+            data-desc="Installation et configuration d’un pare-feu. Configuration d'un serveur pfsense : serveur DHCP, configuration de règles d'entrée et de sorti des utilisateurs du domaine, mise en place du logiciel Snort (IDS/IPS)." data-techs="Windows Server 2022,Windows 10,Pfsense,DHCP,Snort">
+            <div class="project-card__header">
+              <div class="project-card__icon project-card__icon--system">
+                <i class="ri-shield-check-line" aria-hidden="true"></i>
+              </div>
+              <span class="project-card__tag">Système</span>
+            </div>
+            <span class="project-card__origin project-card__origin--perso"><i class="ri-user-3-line" aria-hidden="true"></i> Personnel</span>
+            <h3 class="project-card__title">Mise en place d’une Infrastructure sécurisée</h3>
+            <p class="project-card__desc">
+              Installation et configuration d’un pare-feu. Configuration d'un serveur pfsense. . .
+            </p>
+            <footer class="project-card__footer">
+              <ul class="project-card__techs" aria-label="Technologies utilisées">
+                <li class="tech-tag">Windows Server 2022</li>
+                <li class="tech-tag">Windows 10</li>
+                <li class="tech-tag">Pfsense</li>
+                <li class="tech-tag">. . . .</li>
+              </ul>
+            </footer>
+          </article>
+
+        </div><!-- /.projects-grid (personnels) -->
+        </div><!-- /.projects-group--perso -->
+
+        <!-- ═══ GROUPE 3 — PROJET EN ENTREPRISE ═══ -->
+        <div class="projects-group projects-group--entreprise">
+          <div class="projects-group__header">
+            <span class="projects-group__badge">
+              <i class="ri-building-2-line" aria-hidden="true"></i> Projets en entreprise
+            </span>
+            <span class="projects-group__line" aria-hidden="true"></span>
+          </div>
+
+        <div class="projects-grid" role="list" aria-label="Projet en entreprise">
+
+          <!-- Projet 3 — Migration de serveurs (⚠️ textes à adapter à ton vrai projet) -->
+          <article class="project-card project-card--entreprise" role="listitem"
+            tabindex="0" aria-haspopup="dialog"
+            data-color="network" data-pdf="RAPPORT-Projet_3.pdf" data-icon="ri-server-line"
+            data-tag="Migration" data-title="Migration de serveurs"
+            data-desc="Projet réalisé en entreprise : migration de serveurs vers une nouvelle infrastructure. Inventaire de l'existant, planification de la bascule, tests de validation et rédaction de la documentation de la procédure."
+            data-techs="Serveurs,Planification,Documentation">
+            <div class="project-card__header">
+              <div class="project-card__icon project-card__icon--network">
+                <i class="ri-server-line" aria-hidden="true"></i>
+              </div>
+              <span class="project-card__tag">Migration</span>
+            </div>
+            <span class="project-card__origin project-card__origin--entreprise"><i class="ri-building-2-line" aria-hidden="true"></i> En entreprise</span>
+            <h3 class="project-card__title">Migration de serveurs</h3>
+            <p class="project-card__desc">
+              Migration de serveurs vers une nouvelle infrastructure : inventaire, planification, . . .
+            </p>
+            <footer class="project-card__footer">
+              <ul class="project-card__techs" aria-label="Technologies utilisées">
+                <li class="tech-tag">Serveurs</li>
+                <li class="tech-tag">Planification</li>
+              </ul>
+            </footer>
+          </article>
+
+          <!-- Projet à venir -->
+          <article class="project-card project-card--add" role="listitem" aria-label="Projet à venir">
+            <div class="project-card__add-icon">
+              <i class="ri-add-circle-line" aria-hidden="true"></i>
+            </div>
+            <p class="project-card__add-text">Prochain projet à venir…</p>
+          </article>
+
+        </div><!-- /.projects-grid (entreprise) -->
+        </div><!-- /.projects-group--entreprise -->
+      </div><!-- /.section-inner -->
+    </section><!-- /#projets -->
+
+<!-- ============================================================
+         SECTION COMPÉTENCES TECHNIQUES — affichée sous forme de tableau
+         Le tableau est rendu accessible avec des en-têtes <th scope="col">
+         et un caption visible uniquement pour les lecteurs d'écran.
+    ============================================================ -->
+    <section class="section section--skills" id="synthese" aria-labelledby="skills-heading">
+      <div class="section-inner">
+
+        <header class="section-header">
+          <span class="section-label">Compétences</span>
+          <h2 class="section-title" id="skills-heading">Synthèse (E5)</h2>
+        </header>
+        <!-- Wrapper scroll horizontal pour les petits écrans -->
+        <div class="table-scroll" role="region" aria-label="Tableau des compétences techniques" tabindex="0">
+          <table class="skills-table">
+            <!-- Caption accessible : masqué visuellement mais lu par les lecteurs d'écran -->
+            <caption class="visually-hidden">
+              Tableau listant les compétences techniques classées par catégorie,
+              avec le niveau de maîtrise et les outils utilisés.
+            </caption>
+
+            <thead class="skills-table__head">
+              <tr>
+                <th scope="col">Catégorie</th>
+                <th scope="col">Compétence / Technologie</th>
+                <th scope="col">Niveau</th>
+                <th scope="col">Outils / Détails</th>
+              </tr>
+            </thead>
+
+            <tbody class="skills-table__body">
+              <!-- ——— Réseaux ——— -->
+              <tr>
+                <td class="skills-table__category" rowspan="4">
+                  <span class="category-tag category-tag--network">
+                    <i class="ri-router-line" aria-hidden="true"></i> Réseaux
+                  </span>
+                </td>
+                <td>Protocoles TCP/IP</td>
+                <td>
+                  <div class="skill-level" aria-label="Niveau : En cours d'apprentissage">
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot"></span>
+                  </div>
+                </td>
+                <td>OSI, IPv4/IPv6, DHCP, DNS</td>
+              </tr>
+              <tr>
+                <td>Administration réseau</td>
+                <td>
+                  <div class="skill-level" aria-label="Niveau : Intermédiaire">
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                  </div>
+                </td>
+                <td>Cisco Packet Tracer, VLAN, routage statique</td>
+              </tr>
+              <tr>
+                <td>Pare-feu &amp; sécurité réseau</td>
+                <td>
+                  <div class="skill-level" aria-label="Niveau : Débutant">
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                  </div>
+                </td>
+                <td>pfSense, ACL, iptables</td>
+              </tr>
+              <tr>
+                <td>Supervision</td>
+                <td>
+                  <div class="skill-level" aria-label="Niveau : Débutant">
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                  </div>
+                </td>
+                <td>Zabbix, Nagios</td>
+              </tr>
+
+              <!-- ——— Systèmes ——— -->
+              <tr>
+                <td class="skills-table__category" rowspan="3">
+                  <span class="category-tag category-tag--system">
+                    <i class="ri-server-line" aria-hidden="true"></i> Systèmes
+                  </span>
+                </td>
+                <td>Linux</td>
+                <td>
+                  <div class="skill-level" aria-label="Niveau : Intermédiaire">
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                   <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                  </div>
+                </td>
+                <td>Debian, Ubuntu Server, Bash</td>
+              </tr>
+              <tr>
+                <td>Windows Server</td>
+                <td>
+                  <div class="skill-level" aria-label="Niveau : En cours d'apprentissage">
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                  </div>
+                </td>
+                <td>AD, GPO, Windows Server 2022</td>
+              </tr>
+              <tr>
+                <td>Virtualisation</td>
+                <td>
+                  <div class="skill-level" aria-label="Niveau : Intermédiaire">
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                  </div>
+                </td>
+                <td>VirtualBox, VMware, Proxmox</td>
+              </tr>
+
+              <!-- ——— Sécurité ——— -->
+              <tr>
+                <td class="skills-table__category" rowspan="2">
+                  <span class="category-tag category-tag--security">
+                    <i class="ri-shield-keyhole-line" aria-hidden="true"></i> Sécurité
+                  </span>
+                </td>
+                <td>Cybersécurité défensive</td>
+                <td>
+                  <div class="skill-level" aria-label="Niveau : Débutant">
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                  </div>
+                </td>
+                <td>Wireshark, SIEM, antivirus</td>
+              </tr>
+              <tr>
+                <td>Gestion des accès</td>
+                <td>
+                  <div class="skill-level" aria-label="Niveau : En cours d'apprentissage">
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                  </div>
+                </td>
+                <td>LDAP, SSO, MFA</td>
+              </tr>
+
+              <!-- ——— Programmation ——— -->
+              <tr>
+                <td class="skills-table__category" rowspan="2">
+                  <span class="category-tag category-tag--code">
+                    <i class="ri-code-s-slash-line" aria-hidden="true"></i> Développement
+                  </span>
+                </td>
+                <td>Scripting</td>
+                <td>
+                  <div class="skill-level" aria-label="Niveau : En cours d'apprentissage">
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                  </div>
+                </td>
+                <td>Bash, PowerShell, Python (bases)</td>
+              </tr>
+              <tr>
+                <td>Web</td>
+                <td>
+                  <div class="skill-level" aria-label="Niveau : Débutant">
+                    <span class="skill-dot skill-dot--filled"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                    <span class="skill-dot"></span>
+                  </div>
+                </td>
+                <td>HTML, CSS, bases PHP</td>
+              </tr>
+            </tbody>
+          </table>
+        </div><!-- /.table-scroll -->
+
+        <!-- Légende des niveaux -->
+        <footer class="skills-legend" aria-label="Légende des niveaux">
+          <span class="legend-item">
+            <span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot" aria-hidden="true"></span><span class="skill-dot" aria-hidden="true"></span><span class="skill-dot" aria-hidden="true"></span><span class="skill-dot" aria-hidden="true"></span>
+            Débutant
+          </span>
+          <span class="legend-item">
+            <span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot" aria-hidden="true"></span><span class="skill-dot" aria-hidden="true"></span>
+            En apprentissage
+          </span>
+          <span class="legend-item">
+            <span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot" aria-hidden="true"></span>
+            Intermédiaire
+          </span>
+          <span class="legend-item">
+            <span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot skill-dot--filled" aria-hidden="true"></span><span class="skill-dot skill-dot--filled" aria-hidden="true"></span>
+            Maîtrisé
+          </span>
+        </footer>
+
+        <!-- Aperçu image du tableau de synthèse + bouton téléchargement -->
+        <div class="synthese-block">
+          <figure class="synthese-figure">
+            <img src="synthese.png" alt="Aperçu du tableau de synthèse des compétences E5"
+                 class="synthese-img" loading="lazy" />
+            <figcaption class="synthese-caption">Tableau de synthèse — BTS SIO SISR</figcaption>
+          </figure>
+          <div class="synthese-actions">
+            <a href="synthese.pdf" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+              <i class="ri-download-2-line" aria-hidden="true"></i>
+              Télécharger mon tableau de synthèse
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /.section-inner -->
+    </section><!-- /#competences -->
+   <!-- ============================================================
+     SECTION VEILLE TECHNOLOGIQUE — sujet unique :
+     « Sécuriser Active Directory contre le vol d'identifiants »
+     Bloc 1 : Introduction & Problématique
+     Bloc 2 : Frise chronologique des articles
+     Bloc 3 : Méthodologie & Outils de veille
+============================================================ -->
+<section class="section section--watch" id="veille" aria-labelledby="watch-heading">
+  <div class="section-inner">
+    <header class="section-header">
+      <span class="section-label">Veille</span>
+      <h2 class="section-title" id="watch-heading">Veille Technologique</h2>
+      <p class="section-subtitle">Sécuriser Active Directory contre le vol d'identifiants</p>
+    </header>
+
+    <!-- ═══════════════ BLOC 1 — INTRODUCTION & PROBLÉMATIQUE ═══════════════ -->
+    <div class="vt-block" id="vt-intro">
+      <div class="vt-block__head">
+        <span class="vt-block__num">Partie 1</span>
+        <h3 class="vt-block__title">Introduction &amp; Problématique</h3>
+      </div>
+
+      <div class="vt-intro">
+        <div class="vt-lead">
+          <p>
+            <strong>Active Directory (AD)</strong> est l'annuaire qui authentifie les utilisateurs et les machines
+            d'un système d'information Windows et qui centralise leurs droits. Qui contrôle l'annuaire contrôle
+            tout le SI : les attaquants cherchent donc d'abord à <strong>voler des identifiants</strong>, puis à les
+            rejouer pour monter en privilèges jusqu'au compte <em>Domain Admin</em>.
+          </p>
+          <p>
+            Ce sujet rejoint mon parcours : mes projets de BTS (notamment le PPE BioVision, avec les services AD, DNS
+            et DHCP). Depuis 2020, l'ANSSI alerte sur un niveau de sécurité des annuaires insuffisant et sur
+            la hausse des attaques qui les visent.
+          </p>
+
+          <div class="vt-problem">
+            <span class="vt-problem__label"><i class="ri-question-line" aria-hidden="true"></i> Problématique</span>
+            <p class="vt-problem__question">
+              Comment sécuriser un annuaire Active Directory pour empêcher le vol et la réutilisation
+              d'identifiants par un attaquant ?
+            </p>
+            <ol class="vt-problem__subs">
+              <li>Comment les identifiants sont-ils volés et rejoués ?</li>
+              <li>Quelles protections techniques et organisationnelles existent ?</li>
+              <li>Comment détecter une compromission en cours ?</li>
+            </ol>
+          </div>
+        </div>
+
+        <aside class="vt-figures" aria-label="Chiffres et dates clés">
+          <div class="vt-figure">
+            <span class="vt-figure__value">17</span>
+            <span class="vt-figure__label">techniques d'attaque contre AD recensées par le guide conjoint ASD / CISA / NSA (2024)</span>
+          </div>
+          <div class="vt-figure">
+            <span class="vt-figure__value">Juin 2024</span>
+            <span class="vt-figure__label">NTLM officiellement déprécié par Microsoft</span>
+          </div>
+          <div class="vt-figure">
+            <span class="vt-figure__value">Avr. 2026</span>
+            <span class="vt-figure__label">les contrôleurs de domaine n'émettent plus de tickets RC4 par défaut</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="vt-two-cols">
+        <div class="vt-panel vt-panel--attack">
+          <h4 class="vt-panel__title"><i class="ri-spy-line" aria-hidden="true"></i> Comment les identifiants sont volés</h4>
+          <ul class="vt-list">
+            <li><i class="ri-key-2-line" aria-hidden="true"></i><div><strong>Pass-the-Hash / Pass-the-Ticket</strong><span>Rejouer un hash NTLM ou un ticket Kerberos volé, sans connaître le mot de passe.</span></div></li>
+            <li><i class="ri-database-2-line" aria-hidden="true"></i><div><strong>Dump de LSASS</strong><span>Extraire hashs et tickets de la mémoire d'une machine compromise (ex. Mimikatz).</span></div></li>
+            <li><i class="ri-ticket-2-line" aria-hidden="true"></i><div><strong>Kerberoasting</strong><span>Demander les tickets de comptes de service (SPN) puis casser leur mot de passe hors ligne.</span></div></li>
+            <li><i class="ri-file-copy-2-line" aria-hidden="true"></i><div><strong>DCSync / vol de NTDS.dit</strong><span>Répliquer ou copier la base AD pour obtenir tous les hashs, dont celui de krbtgt (Golden Ticket).</span></div></li>
+            <li><i class="ri-share-forward-line" aria-hidden="true"></i><div><strong>Relais NTLM</strong><span>Relayer une authentification interceptée ou forcée vers un autre service (LDAP, SMB…).</span></div></li>
+          </ul>
+        </div>
+
+        <div class="vt-panel vt-panel--defense">
+          <h4 class="vt-panel__title"><i class="ri-shield-check-line" aria-hidden="true"></i> Comment s'en protéger</h4>
+          <ul class="vt-list">
+            <li><i class="ri-stack-line" aria-hidden="true"></i><div><strong>Cloisonner l'administration</strong><span>Comptes et postes d'administration dédiés, séparés des usages bureautiques (guides ANSSI).</span></div></li>
+            <li><i class="ri-lock-password-line" aria-hidden="true"></i><div><strong>Protéger les secrets des machines</strong><span>Credential Guard (activé par défaut sur Windows 11 22H2 / Server 2025 éligibles) et Windows LAPS.</span></div></li>
+            <li><i class="ri-forbid-2-line" aria-hidden="true"></i><div><strong>Supprimer les protocoles faibles</strong><span>Sortir de NTLM, imposer la signature LDAP/SMB, passer Kerberos en AES (fin de RC4).</span></div></li>
+            <li><i class="ri-user-settings-line" aria-hidden="true"></i><div><strong>Durcir les comptes sensibles</strong><span>Groupe Protected Users, limitation des droits DCSync, mots de passe robustes pour les comptes de service.</span></div></li>
+            <li><i class="ri-radar-line" aria-hidden="true"></i><div><strong>Journaliser, auditer et détecter</strong><span>Surveiller les événements AD (ex. 4769, 4662, 5136) et auditer régulièrement l'annuaire.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════ BLOC 2 — FRISE CHRONOLOGIQUE DES ARTICLES ═══════════════ -->
+    <div class="vt-block" id="vt-frise">
+      <div class="vt-block__head">
+        <span class="vt-block__num">Partie 2</span>
+        <h3 class="vt-block__title">Frise chronologique des articles</h3>
+      </div>
+
+      <p class="vt-block__intro">
+        12 articles et publications retenus (2014 → 2026), classés par date. Chaque carte indique le type de
+        source, car la fiabilité varie entre un guide officiel, une recherche d'éditeur et un article de presse.
+      </p>
+
+      <ul class="vt-legend" aria-label="Légende des types d'article">
+        <li><span class="vt-tag vt-tag--guide">Guide</span> référentiel officiel</li>
+        <li><span class="vt-tag vt-tag--attaque">Attaque</span> technique ou faille</li>
+        <li><span class="vt-tag vt-tag--defense">Défense</span> protection ou durcissement</li>
+        <li><span class="vt-tag vt-tag--actu">Actualité</span> information générale</li>
+      </ul>
+
+      <ol class="vt-timeline">
+          <li class="vt-item vt-item--guide">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2014-09-10">10 sept. 2014</time>
+                <span class="vt-tag vt-tag--guide">Guide</span>
+              </header>
+              <h4 class="vt-card__title" lang="fr">Recommandations de sécurité relatives à Active Directory (note technique)</h4>
+              <p class="vt-card__source"><i class="ri-government-line" aria-hidden="true"></i> ANSSI · <span>Source officielle</span></p>
+              <p class="vt-card__text">Note technique de l'ANSSI présentant les éléments de sécurité d'Active Directory, dont les niveaux fonctionnels. C'est le plus ancien document de ma frise.</p>
+              <a class="vt-card__link" href="https://cyber.gouv.fr/sites/default/files/IMG/pdf/NP_ActiveDirectory_NoteTech.pdf" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+          <li class="vt-item vt-item--actu">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2020-06-04">4 juin 2020</time>
+                <span class="vt-tag vt-tag--actu">Actualité</span>
+              </header>
+              <h4 class="vt-card__title" lang="fr">Active Directory : face à un « risque croissant », l'ANSSI publie ses recommandations</h4>
+              <p class="vt-card__source"><i class="ri-newspaper-line" aria-hidden="true"></i> Next · <span>Presse spécialisée</span></p>
+              <p class="vt-card__text">L'ANSSI constate une recrudescence des attaques visant les annuaires AD et un niveau de maturité insuffisant, de façon récurrente. Elle publie un recueil de points de contrôle pour les auditer.</p>
+              <a class="vt-card__link" href="https://next.ink/brief-article/active-directory-face-a-un-risque-croissant-lanssi-publie-ses-recommandations/" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+          <li class="vt-item vt-item--guide">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2022-01-28">28 janv. 2022</time>
+                <span class="vt-tag vt-tag--guide">Guide</span>
+              </header>
+              <h4 class="vt-card__title" lang="fr">Recommandations de sécurité pour la journalisation des systèmes Microsoft Windows en environnement Active Directory</h4>
+              <p class="vt-card__source"><i class="ri-government-line" aria-hidden="true"></i> ANSSI · <span>Source officielle</span></p>
+              <p class="vt-card__text">Guide pour configurer la journalisation des événements Windows et AD, afin de pouvoir détecter puis investiguer une compromission de l'annuaire.</p>
+              <a class="vt-card__link" href="https://cyber.gouv.fr/sites/default/files/2022/01/anssi-guide-recommandations_securite_journalisation_systemes_microsoft_windows_environnement_active_directory.pdf" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+          <li class="vt-item vt-item--defense">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2023-04">Avr. 2023</time>
+                <span class="vt-tag vt-tag--defense">Défense</span>
+              </header>
+              <h4 class="vt-card__title" lang="en">By popular demand: Windows LAPS available now!</h4>
+              <p class="vt-card__source"><i class="ri-government-line" aria-hidden="true"></i> Microsoft (Windows IT Pro Blog) · <span>Source officielle</span></p>
+              <p class="vt-card__text">Windows LAPS devient natif dans Windows (mise à jour du 11 avril 2023) : le mot de passe de l'administrateur local est géré, renouvelé et sauvegardé dans AD ou Entra ID. Il n'est plus identique sur tous les postes.</p>
+              <a class="vt-card__link" href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/by-popular-demand-windows-laps-available-now/3788747" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+          <li class="vt-item vt-item--guide">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2023-10">Oct. 2023</time>
+                <span class="vt-tag vt-tag--guide">Guide</span>
+              </header>
+              <h4 class="vt-card__title" lang="fr">L'ANSSI publie un guide sur la sécurisation des SI reposant sur Active Directory</h4>
+              <p class="vt-card__source"><i class="ri-newspaper-line" aria-hidden="true"></i> Le Monde Informatique · <span>Presse spécialisée</span></p>
+              <p class="vt-card__text">Présentation du guide ANSSI-PA-099 sur l'administration sécurisée des SI reposant sur AD. L'agence y met aussi en avant ses outils open source, comme ADS.</p>
+              <a class="vt-card__link" href="https://www.lemondeinformatique.fr/actualites/lire-l-anssi-publie-un-guide-sur-la-securisation-des-si-reposant-sur-active-directory-91922.html" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+          <li class="vt-item vt-item--guide">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2024-09-26">26 sept. 2024</time>
+                <span class="vt-tag vt-tag--guide">Guide</span>
+              </header>
+              <h4 class="vt-card__title" lang="en">Guidance on Detecting and Mitigating Active Directory Compromises</h4>
+              <p class="vt-card__source"><i class="ri-government-line" aria-hidden="true"></i> CISA / ASD ACSC (+ NSA, Canada, Nouvelle-Zélande, Royaume-Uni) · <span>Source officielle</span></p>
+              <p class="vt-card__text">Guide conjoint décrivant 17 techniques d'attaque contre AD et les mesures associées : groupe Protected Users, signature LDAP, fin de NTLMv1, limitation des droits DCSync…</p>
+              <a class="vt-card__link" href="https://www.cisa.gov/news-events/alerts/2024/09/26/asds-acsc-cisa-and-us-and-international-partners-release-guidance-detecting-and-mitigating-active" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+          <li class="vt-item vt-item--attaque">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2025-05-21">21 mai 2025</time>
+                <span class="vt-tag vt-tag--attaque">Attaque</span>
+              </header>
+              <h4 class="vt-card__title" lang="en">BadSuccessor: Abusing dMSA to Escalate Privileges in Active Directory</h4>
+              <p class="vt-card__source"><i class="ri-flask-line" aria-hidden="true"></i> Akamai · <span>Éditeur / chercheur</span></p>
+              <p class="vt-card__text">Faille de Windows Server 2025 : en détournant les comptes de service délégués (dMSA), un utilisateur peu privilégié peut prendre le contrôle de n'importe quel compte du domaine. Corrigée en août 2025 (CVE-2025-53779), la technique reste exploitable dans certains scénarios.</p>
+              <a class="vt-card__link" href="https://www.akamai.com/blog/security-research/2025/may/abusing-dmsa-for-privilege-escalation-in-active-directory" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+          <li class="vt-item vt-item--attaque">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2025-09-26">26 sept. 2025</time>
+                <span class="vt-tag vt-tag--attaque">Attaque</span>
+              </header>
+              <h4 class="vt-card__title" lang="en">Hackers Compromise Active Directory to Steal NTDS.dit that Leads to Full Domain Compromise</h4>
+              <p class="vt-card__source"><i class="ri-newspaper-line" aria-hidden="true"></i> Cyber Security News (étude Trellix) · <span>Presse spécialisée</span></p>
+              <p class="vt-card__text">Chaîne d'attaque décrite à partir d'une étude Trellix : devenu Domain Admin, l'attaquant crée une copie shadow (VSS) pour extraire NTDS.dit malgré le verrouillage, récupère la ruche SYSTEM, puis déchiffre la base hors ligne (secretsdump) pour obtenir les hashs NTLM et AES de tous les comptes avant de l'exfiltrer en SMB. À surveiller : écritures SMB anormales, processus esentutl hors maintenance, lectures de copies shadow.</p>
+              <a class="vt-card__link" href="https://cybersecuritynews.com/active-directory-breach-exfiltrate-ntds/" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+          <li class="vt-item vt-item--defense">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2026-01-13">13 janv. 2026</time>
+                <span class="vt-tag vt-tag--defense">Défense</span>
+              </header>
+              <h4 class="vt-card__title" lang="en">Kerberos KDC usage of RC4 for service account ticket issuance changes (CVE-2026-20833)</h4>
+              <p class="vt-card__source"><i class="ri-government-line" aria-hidden="true"></i> Microsoft Support · <span>Source officielle</span></p>
+              <p class="vt-card__text">Calendrier publié le 13 janvier 2026 : depuis les mises à jour du 14 avril 2026, les contrôleurs de domaine n'émettent plus de tickets RC4 par défaut pour les comptes sans type de chiffrement explicite : l'AES le remplace, ce qui complique le Kerberoasting. Le mode est rendu définitif avec les mises à jour de juillet 2026.</p>
+              <a class="vt-card__link" href="https://support.microsoft.com/en-us/topic/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2026-20833-1ebcda33-720a-4da8-93c1-b0496e1910dc" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+          <li class="vt-item vt-item--defense">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2026-02-02">2 févr. 2026</time>
+                <span class="vt-tag vt-tag--defense">Défense</span>
+              </header>
+              <h4 class="vt-card__title" lang="en">Microsoft Begins NTLM Phase-Out With Three-Stage Plan to Move Windows to Kerberos</h4>
+              <p class="vt-card__source"><i class="ri-newspaper-line" aria-hidden="true"></i> The Hacker News · <span>Presse spécialisée</span></p>
+              <p class="vt-card__text">NTLM, déprécié depuis juin 2024, reste exposé au rejeu, au relais et au pass-the-hash. Microsoft prévoit trois phases : audit renforcé, nouveautés Kerberos (IAKerb, KDC local) prévues fin 2026, puis NTLM désactivé par défaut dans la prochaine version de Windows Server.</p>
+              <a class="vt-card__link" href="https://thehackernews.com/2026/02/microsoft-begins-ntlm-phase-out-with.html" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+          <li class="vt-item vt-item--attaque">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2026-08">Août 2026</time>
+                <span class="vt-tag vt-tag--attaque">Attaque</span>
+              </header>
+              <h4 class="vt-card__title" lang="en">Identity Crisis: Novel Vulnerabilities Leading to Kerberos Downgrade, DoS, and Full Domain Takeover</h4>
+              <p class="vt-card__source"><i class="ri-flask-line" aria-hidden="true"></i> Semperis · <span>Éditeur / chercheur</span></p>
+              <p class="vt-card__text">Deux failles AD (KerberLoss, CVE-2026-25177, et ResetNightmare, CVE-2026-27912) exploitent des caractères Unicode invisibles. La seconde permet, avec des droits d'écriture sur un objet, d'obtenir les droits Domain Admin. Correctifs de mars et avril 2026.</p>
+              <a class="vt-card__link" href="https://www.semperis.com/blog/identity-crisis-novel-vulnerabilities-leading-to-kerberos-downgrade-dos-and-full-domain-takeover/" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+          <li class="vt-item vt-item--attaque">
+            <span class="vt-item__dot" aria-hidden="true"></span>
+            <article class="vt-card">
+              <header class="vt-card__meta">
+                <time class="vt-card__date" datetime="2026-10-23">23 oct. 2026</time>
+                <span class="vt-tag vt-tag--attaque">Attaque</span>
+              </header>
+              <h4 class="vt-card__title" lang="en">Signed, Sealed, and Relayed, NTLM-style: Bypassing LDAP Signing Through Reauthentication</h4>
+              <p class="vt-card__source"><i class="ri-flask-line" aria-hidden="true"></i> SpecterOps · <span>Éditeur / chercheur</span></p>
+              <p class="vt-card__text">En forçant un client SMB à s'authentifier puis en relayant son authentification NTLM, SpecterOps contourne la signature LDAP même lorsque le contrôleur de domaine l'exige. Windows Server 2016 à 2025 étaient concernés jusqu'au correctif Microsoft du 13 octobre 2026 (CVE-2026-70229) ; le volet SMB avait été corrigé en septembre 2026.</p>
+              <a class="vt-card__link" href="https://specterops.io/blog/2026/10/23/ldap-signing-bypass-ntlm-relay" target="_blank" rel="noopener noreferrer">
+                Lire l'article <i class="ri-external-link-line" aria-hidden="true"></i>
+              </a>
+            </article>
+          </li>
+    </ol>
+    </div>
+
+
+    <!-- ═══════════════ BLOC 3 — MÉTHODOLOGIE & OUTILS DE VEILLE ═══════════════ -->
+    <div class="vt-block" id="vt-methode">
+      <div class="vt-block__head">
+        <span class="vt-block__num">Partie 3</span>
+        <h3 class="vt-block__title">Méthodologie &amp; Outils de veille</h3>
+      </div>
+
+      <div class="vt-method">
+        <div>
+          <h4 class="vt-subtitle"><i class="ri-loop-right-line" aria-hidden="true"></i> Mon cycle de veille</h4>
+          <ol class="vt-steps">
+            <li class="vt-step"><div><strong>Définir</strong><span>Cadrer le sujet (vol d'identifiants dans AD) et choisir des mots-clés : Active Directory, Kerberoasting, pass-the-hash, NTLM, LAPS, Credential Guard.</span></div></li>
+            <li class="vt-step"><div><strong>Collecter</strong><span>Agréger des flux RSS et des alertes sur les sources officielles, les éditeurs et la presse spécialisée.</span></div></li>
+            <li class="vt-step"><div><strong>Évaluer</strong><span>Vérifier la source, la date et l'auteur, recouper avec une autre source et privilégier les sources primaires (ANSSI, CISA, Microsoft).</span></div></li>
+            <li class="vt-step"><div><strong>Synthétiser</strong><span>Résumer chaque article (date, source, apport, lien) et le placer sur la frise chronologique.</span></div></li>
+            
+          <p class="vt-rhythm"><i class="ri-calendar-check-line" aria-hidden="true"></i>
+            <span><strong>Rythme :</strong> un passage hebdomadaire sur les flux, et une mise à jour de la frise à chaque article jugé pertinent.</span></p>
+        </div>
+
+        <div>
+          <h4 class="vt-subtitle"><i class="ri-tools-line" aria-hidden="true"></i> Outils et sources suivis</h4>
+          <ul class="vt-tools">
+            <li class="vt-tool"><i class="ri-rss-line" aria-hidden="true"></i><div><strong><a href="https://feedly.com/" target="_blank" rel="noopener noreferrer">Feedly</a></strong><span>Agrégateur RSS : flux ANSSI / CERT-FR, Microsoft et presse spécialisée.</span></div></li>
+            <li class="vt-tool"><i class="ri-notification-3-line" aria-hidden="true"></i><div><strong><a href="https://www.google.com/alerts" target="_blank" rel="noopener noreferrer">Google Alerts</a></strong><span>Alertes e-mail sur « Active Directory », « Kerberoasting », « NTLM ».</span></div></li>
+            <li class="vt-tool"><i class="ri-government-line" aria-hidden="true"></i><div><strong><a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener noreferrer">CERT-FR / ANSSI</a></strong><span>Avis, alertes et guides officiels français.</span></div></li>
+            <li class="vt-tool"><i class="ri-windows-line" aria-hidden="true"></i><div><strong><a href="https://techcommunity.microsoft.com/" target="_blank" rel="noopener noreferrer">Microsoft Tech Community</a></strong><span>Annonces et documentation officielles (LAPS, Credential Guard, Kerberos).</span></div></li>
+            <li class="vt-tool"><i class="ri-newspaper-line" aria-hidden="true"></i><div><strong>Presse spécialisée</strong><span><a href="https://www.lemondeinformatique.fr/" target="_blank" rel="noopener noreferrer">Le Monde Informatique</a>, <a href="https://thehackernews.com/" target="_blank" rel="noopener noreferrer">The Hacker News</a>, <a href="https://next.ink/" target="_blank" rel="noopener noreferrer">Next</a>.</span></div></li>
+            <li class="vt-tool"><i class="ri-grid-line" aria-hidden="true"></i><div><strong><a href="https://attack.mitre.org/techniques/T1558/003/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK</a></strong><span>Référentiel des techniques d'attaque (ex. T1558.003 : Kerberoasting).</span></div></li>
+          </ul>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- ============================================================
+         SECTION CERTIFICATIONS
+         Carrousel de cartes (mise en page reprise de l'ancienne veille technologique).
+         ⚠️ Les textes ci-dessous sont des MODÈLES : remplace-les par
+            tes vraies certifications (intitulé, organisme, année, statut).
+    ============================================================ -->
+    <section class="section section--certs" id="certifications" aria-labelledby="certs-heading">
+      <div class="section-inner">
+
+        <header class="section-header">
+          <span class="section-label">Certifications</span>
+          <h2 class="section-title" id="certs-heading">Mes Certifications</h2>
+          <p class="section-subtitle">Certifications obtenues ou en cours de préparation</p>
+        </header>
+
+        <!-- CARROUSEL « visible-edge » (même mécanique que l'ancienne veille) :
+             la carte active est centrée, les voisines dépassent sur les bords.
+             Le JS (script.js) utilise les id vc-carousel / vc-track / vc-prev / vc-next
+             et les classes vc-slide, vc-card, vc-dot : ne pas les renommer.
+             Pour ajouter une certification : copie un bloc .vc-slide ET ajoute un point (.vc-dot) avec le bon data-index. -->
+        <div class="vc-carousel" id="vc-carousel" role="region" aria-roledescription="carrousel"
+             aria-label="Carrousel des certifications">
+
+          <button class="vc-btn vc-btn--prev" id="vc-prev" aria-label="Certification précédente">
+            <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
+          </button>
+
+          <div class="vc-track-wrapper">
+            <div class="vc-track" id="vc-track" aria-live="polite">
+
+              <div class="vc-slide" role="group" aria-label="1 sur 4 — Certification 1">
+                <div class="vc-card">
+                  <div class="vc-card__visual vc-card__visual--cyber">
+                    <img class="vc-card__img" src="Cisco1.png" alt="Logo de la certification 1" />
+                  </div>
+                  <div class="vc-card__info">
+                    <h3 class="vc-card__title">Introduction à la cybersécurité</h3>
+                    <p class="vc-card__subtitle">Cisco Networking Academy</p>
+                  <div class="vc-card__row">
+                    <span class="cert-card__status cert-card__status--done">Obtenue</span>
+                    <span class="vc-card__year"><i class="ri-calendar-line" aria-hidden="true"></i> 2026</span>
+                  </div>
+                  </div>
+                </div>
+              </div>
+              <div class="vc-slide" role="group" aria-label="2 sur 4 — Certification 2">
+                <div class="vc-card">
+                  <div class="vc-card__visual vc-card__visual--cyber">
+                    <img class="vc-card__img" src="Cisco2.png" alt="Logo de la certification 1" />
+                  </div>
+                  <div class="vc-card__info">
+                    <h3 class="vc-card__title">Premiers pas avec Cisco Packet Tracer</h3>
+                    <p class="vc-card__subtitle">Cisco Networking Academy</p>
+                  <div class="vc-card__row">
+                    <span class="cert-card__status cert-card__status--progress">En cours</span>
+                    <span class="vc-card__year"><i class="ri-calendar-line" aria-hidden="true"></i> Année prévue : 2027</span>
+                  </div>
+                  </div>
+                </div>
+              </div>
+              <div class="vc-slide" role="group" aria-label="3 sur 4 — Certification 3">
+                <div class="vc-card">
+                  <div class="vc-card__visual vc-card__visual--cyber">
+                    <img class="vc-card__img" src="Cisco3.png" alt="Logo de la certification 1" />
+                  </div>
+                  <div class="vc-card__info">
+                    <h3 class="vc-card__title">Notions de base sur les réseaux</h3>
+                    <p class="vc-card__subtitle">Cisco Networking Academy</p>
+                  <div class="vc-card__row">
+                    <span class="cert-card__status cert-card__status--soon">À venir</span>
+                    <span class="vc-card__year"><i class="ri-calendar-line" aria-hidden="true"></i> Année prévue : 2027</span>
+                  </div>
+                  </div>
+                </div>
+              </div>
+              <div class="vc-slide" role="group" aria-label="4 sur 4 — Prochaine certification…">
+                <div class="vc-card">
+                  <div class="vc-card__visual vc-card__visual--soon">
+                    <i class="ri-add-circle-line vc-card__icon" aria-hidden="true"></i>
+                  </div>
+                  <div class="vc-card__info">
+                    <h3 class="vc-card__title">Prochaine certification…</h3>
+                    <p class="vc-card__subtitle">À venir</p>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /.vc-track -->
+          </div><!-- /.vc-track-wrapper -->
+
+          <button class="vc-btn vc-btn--next" id="vc-next" aria-label="Certification suivante">
+            <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+          </button>
+
+          <div class="vc-dots" role="tablist" aria-label="Navigation du carrousel">
+            <button class="vc-dot vc-dot--active" role="tab" aria-selected="true"  data-index="0" aria-label="Certification 1"></button>
+            <button class="vc-dot"                role="tab" aria-selected="false" data-index="1" aria-label="Certification 2"></button>
+            <button class="vc-dot"                role="tab" aria-selected="false" data-index="2" aria-label="Certification 3"></button>
+            <button class="vc-dot"                role="tab" aria-selected="false" data-index="3" aria-label="Prochaine certification"></button>
+          </div>
+
+        </div><!-- /.vc-carousel -->
+      </div><!-- /.section-inner -->
+    </section><!-- /#certifications -->
+
+    <!-- ============================================================
+         SECTION CONTACT
+    ============================================================ -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-heading">
+      <div class="section-inner section-inner--narrow">
+
+        <header class="section-header">
+          <span class="section-label">Contact</span>
+          <h2 class="section-title" id="contact-heading">Me Contacter</h2>
+          <p class="section-subtitle">
+            Une question, une opportunité ? N'hésitez pas à m'écrire !
+          </p>
+        </header>
+
+        <!-- Formulaire de contact accessible -->
+        <!-- Note : pour un vrai envoi, brancher un service backend (ex: Formspree, EmailJS) -->
+        <!-- ====================================================
+             FORMULAIRE — envoi via EmailJS (script.js)
+             id="contact-form" requis par getElementById()
+             action/method retirés : EmailJS gère l'envoi
+        ==================================================== -->
+        <form class="contact-form" id="contact-form" novalidate aria-label="Formulaire de contact">
+
+          <div class="form-row">
+            <!-- Chaque champ associé à son <label> via l'attribut "for" / "id" -->
+            <div class="form-group">
+              <label class="form-label" for="contact-name">Nom complet <span aria-hidden="true">*</span></label>
+              <input
+                class="form-input"
+                type="text"
+                id="contact-name"
+                name="name"
+                placeholder="Jean Dupont"
+                required
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-email">Adresse e-mail <span aria-hidden="true">*</span></label>
+              <input
+                class="form-input"
+                type="email"
+                id="contact-email"
+                name="email"
+                placeholder="jean@exemple.fr"
+                required
+                autocomplete="email"
+              />
+            </div>
+          </div><!-- /.form-row -->
+
+          <div class="form-group">
+            <label class="form-label" for="contact-subject">Sujet</label>
+            <input
+              class="form-input"
+              type="text"
+              id="contact-subject"
+              name="subject"
+              placeholder="Opportunité d'alternance / Question…"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contact-message">Message <span aria-hidden="true">*</span></label>
+            <textarea
+              class="form-textarea"
+              id="contact-message"
+              name="message"
+              rows="5"
+              placeholder="Votre message…"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--primary btn--submit" type="submit">
+              <i class="ri-send-plane-fill" aria-hidden="true"></i>
+              Envoyer le message
+            </button>
+          </div>
+
+        </form><!-- /.contact-form -->
+
+        <!--
+          Zone de retour utilisateur (succès / erreur)
+          hidden par défaut → retiré dynamiquement par showFeedback() dans script.js
+          role="alert" + aria-live="polite" : annoncé par les lecteurs d'écran
+        -->
+        <div
+          class="form-feedback"
+          id="form-feedback"
+          role="alert"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <!-- Liens de contact directs -->
+        <div class="contact-direct" aria-label="Coordonnées directes">
+          <a href="mailto:akitana.2010@gmail.com" class="direct-link">
+            <i class="ri-mail-line" aria-hidden="true"></i>
+            akitana.2010@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/aki-tanaka-a764a7242/" target="_blank" rel="noopener noreferrer" class="direct-link">
+            <i class="ri-linkedin-box-line" aria-hidden="true"></i>
+            linkedin.com/in/aki-tanaka
+          </a>
+        </div>
+
+      </div><!-- /.section-inner -->
+    </section><!-- /#contact -->
+
+  </main><!-- /#main-content -->
+
+
+  <!-- ============================================================
+       PIED DE PAGE
+  ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy">
+        © <time datetime="2024">2026</time> · Aki TANAKA · BTS SIO - SISR
+      </p>
+      <p class="footer-credit">
+        Fait avec <i class="ri-heart-fill" aria-hidden="true"></i> et beaucoup de café
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       BOUTON "RETOUR EN HAUT" (scroll-to-top)
+  ============================================================ -->
+  <a href="#accueil" class="scroll-top" aria-label="Retour en haut de la page">
+    <i class="ri-arrow-up-line" aria-hidden="true"></i>
+  </a>
+
+
+  <!-- ============================================================
+       SCRIPT : menu hamburger (mobile) + scroll-top visibility
+       Peu de JS, uniquement pour la logique d'état du menu mobile
+       et la visibilité du bouton scroll-top.
+  ============================================================ -->
+  <script>
+    // ——— Menu hamburger ———
+    // On cible le bouton toggle et la liste de navigation
+    const navToggle = document.querySelector('.nav-toggle');
+    const navList   = document.querySelector('.nav-list');
+
+    navToggle.addEventListener('click', () => {
+      // On bascule la classe "is-open" sur le menu
+      const isOpen = navList.classList.toggle('is-open');
+      // On met à jour l'attribut ARIA pour l'accessibilité
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Fermer le menu quand on clique sur un lien (UX mobile)
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navList.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ——— Bouton scroll-to-top ———
+    // Le bouton n'apparaît qu'après 300px de défilement
+    const scrollTopBtn = document.querySelector('.scroll-top');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('is-visible', window.scrollY > 300);
+    });
+
+    // ——— Lien actif selon la section visible (scroll listener robuste) ———
+    // Remplace l'IntersectionObserver : fonctionne pour toutes les sections
+    // même très longues (À propos, Synthèse) sans seuil de visibilité fixe.
+    const allSections = Array.from(document.querySelectorAll('section[id]'));
+    const allNavLinks = document.querySelectorAll('.nav-link');
+
+    function updateActiveNav() {
+      const mid = window.scrollY + window.innerHeight * 0.4;
+      let current = allSections[0];
+      allSections.forEach(sec => { if (mid >= sec.offsetTop) current = sec; });
+      allNavLinks.forEach(link => {
+        link.classList.toggle('is-active',
+          link.getAttribute('href') === '#' + current.id);
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+  </script>
+
+
+
+  <!--
+    script.js — chargé EN DERNIER, juste avant 
+  <!-- MODAL PROJET — ouvert au clic sur une .project-card -->
+  <div class="modal-overlay" id="project-modal"
+       role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Fermer">
+        <i class="ri-close-line" aria-hidden="true"></i>
+      </button>
+      <div class="modal-header">
+        <div class="modal-icon" id="modal-icon"></div>
+        <div class="modal-meta">
+          <span class="modal-tag" id="modal-tag"></span>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+      </div>
+      <hr class="modal-divider" />
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-techs-section">
+        <h3 class="modal-techs-label">Technologies utilisées</h3>
+        <ul class="modal-techs" id="modal-techs"></ul>
+      </div>
+      <div class="modal-pdf-section" id="modal-pdf-section">
+        <a href="#" id="modal-pdf-btn" class="modal-pdf-btn"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Ouvrir le rapport PDF du projet">
+          <i class="ri-file-pdf-2-line" aria-hidden="true"></i>
+          Voir le rapport PDF
+        </a>
+      </div>
+    </div><!-- /.modal-box -->
+  </div><!-- /.modal-overlay -->
+</body>
+  <script src="script.js"></script>
+
+</body>
+</html>
